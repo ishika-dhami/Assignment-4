@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prompt Quizzer – Web Version</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            width: 60%;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quiz for you</h1>
+    <p>This follows the logic of this assignment.</p>
+    <button onclick="runQuiz()">Start Quiz</button>
+</div>
+
+<script>
+// Array of questions (assignment requirement)
+const quizQuestions = [
+    { question: "What is the capital of France?", answer: "paris" },
+    { question: "What is 5 + 5?", answer: "10" },
+    { question: "What is the color of the sky?", answer: "blue" },
+    { question: "Which animal is known as the King of the Jungle?", answer: "lion" },
+    { question: "What gas do plants release?", answer: "oxygen" }
+];
+
+// Function to run the quiz (assignment requirement)
+function runQuiz() {
+    let score = 0;
+
+    for (let i = 1; i <= quizQuestions.length; i++) {
+        const currentQuestion = quizQuestions[i - 1];
+        let userInput = prompt("Question " + i + ": " + currentQuestion.question);
+
+        if (!userInput) {
+            alert("No input given! Moving to next question.");
+            continue;
+        }
+
+        userInput = userInput.toLowerCase().trim();
+
+        if (userInput === currentQuestion.answer) {
+            score++;
+            alert("Correct!");
+        } else {
+            alert("Wrong! Correct answer is: " + currentQuestion.answer);
+        }
+    }
+
+    alert("Quiz Complete! Your final score is: " + score + " / " + quizQuestions.length);
+}
+</script>
+
+</body>
+</html>
